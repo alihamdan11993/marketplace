@@ -1,0 +1,112 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:app2="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.marketplace.handlers.SellerProfileLatestProductHandler" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.marketplace.adapterModel.SellerProfileLatestProductAdapterModel" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/product_cardv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardUseCompatPadding="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{(v)->handler.onClickProduct(v,data)}"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/product_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:loadImage="@{data.thumb}" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:minLines="2"
+                    android:text="@{data.name}"
+                    android:textAlignment="center"
+                    android:textColor="@color/gray"
+                    android:textSize="@dimen/heading_size_small"
+                    app2:text="Canon EOS 5D" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/newprice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".1"
+                            android:textAlignment="viewEnd"
+                            android:textColor="@color/v3_price_color"
+                            android:textSize="@dimen/heading_size_small"
+                            android:textStyle="bold"
+                            app2:text="$sddasf" />
+
+                        <TextView
+                            android:id="@+id/price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".1"
+                            android:paddingLeft="@dimen/card_elevetion_4"
+                            android:paddingRight="@dimen/card_elevetion_4"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/v3_price_color"
+                            android:textSize="@dimen/heading_size_small"
+                            android:textStyle="bold"
+                            android:visibility="invisible"
+                            app2:text="$sddasf" />
+
+                    </LinearLayout>
+
+                    <Button
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:onClick="@{(v)->handler.onClickAddToCart(v,data)}"
+                        android:layout_marginTop="@dimen/card_elevetion_2"
+                        android:padding="@dimen/padding"
+                        android:text="@string/add_to_cart" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/AddTOWishList"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="@{(v)->handler.onClickAddToWishlist(v,data)}"
+                app:srcCompat="@drawable/wishlist_v3_unselected"
+                android:layout_alignParentEnd="true"
+                android:padding="@dimen/margin_8"
+                />
+
+        </RelativeLayout>
+
+
+    </androidx.cardview.widget.CardView>
+</layout>

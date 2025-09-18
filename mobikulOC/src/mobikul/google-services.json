@@ -1,0 +1,147 @@
+{
+  "project_info": {
+    "project_number": "409077807669",
+    "firebase_url": "https://mobikul-oc-1336.firebaseio.com",
+    "project_id": "mobikul-oc-1336",
+    "storage_bucket": "mobikul-oc-1336.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:409077807669:android:eecff73eba0ebfcc",
+        "android_client_info": {
+          "package_name": "webkul.opencart.mobikul"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "409077807669-34vf7446ug1kgr5cv69fe5c2glnr0q6h.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "409077807669-2m1dtn7tetilah6hromvjc0c14kav6ld.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRcsW8lGBxwp5r2CmS4_vkgn7UCTxlQtA"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 2,
+          "analytics_property": {
+            "tracking_id": "UA-75363184-5"
+          }
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:409077807669:android:48292dd359651ddb",
+        "android_client_info": {
+          "package_name": "com.webkul.mobikul_cs_cart"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "409077807669-0an6ce6ga7els50ak41bg0blu446ugn1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.webkul.mobikul_cs_cart",
+            "certificate_hash": "7dc54a088a14fc97484d0b8d070a3103cddfddde"
+          }
+        },
+        {
+          "client_id": "409077807669-34vf7446ug1kgr5cv69fe5c2glnr0q6h.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "409077807669-2m1dtn7tetilah6hromvjc0c14kav6ld.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRcsW8lGBxwp5r2CmS4_vkgn7UCTxlQtA"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:409077807669:android:daed8fdd24d4004e",
+        "android_client_info": {
+          "package_name": "webkul.opencart.mobikul_rtl"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "409077807669-k0972hevg46fcr5rhmbpns01fo3jbhod.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "webkul.opencart.mobikul_rtl",
+            "certificate_hash": "877045dc5a893180fdc5ee100fc1ed5ce1dd10f7"
+          }
+        },
+        {
+          "client_id": "409077807669-34vf7446ug1kgr5cv69fe5c2glnr0q6h.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "409077807669-2m1dtn7tetilah6hromvjc0c14kav6ld.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRcsW8lGBxwp5r2CmS4_vkgn7UCTxlQtA"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "409077807669-17dobq2ferj2eg9l1q9kqa90r1f7768v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.webkul.MobikulCscart"
+              }
+            },
+            {
+              "client_id": "409077807669-34vf7446ug1kgr5cv69fe5c2glnr0q6h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

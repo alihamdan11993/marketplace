@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <import type="android.view.View"/>
+        <import
+            alias="valid"
+            type="webkul.opencart.mobikul.utils.Validation" />
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.model.getproduct.ProductDetail" />
+    </data>
+    <ScrollView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/margin_8"
+            android:gravity="center"
+            >
+            <ImageView
+                android:layout_width="@dimen/image_100dp"
+                android:layout_height="@dimen/image_100dp"
+                app:loadImage="@{data.getFirstImage()}"
+                />
+            <TextView
+                style="@style/textInputLayoutStyle"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="@{data.name}"
+                tools:text="Product Name"
+                android:gravity="center"
+                />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:id="@+id/special_product_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/product_price"
+                    android:layout_marginEnd="10dp"
+                    android:text="@{valid.checkSpecialAtHome(data.special,data.formattedSpecial,data.price)}"
+                    android:textColor="@color/v3_price_color"
+                    android:textStyle="bold"
+                    android:visibility="@{valid.checkSpecialPrice(data.special)? View.VISIBLE:View.GONE}"
+                    tools:text="$234" />
+
+                <TextView
+                    android:id="@+id/product_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight=".5"
+                    android:text="@{data.price}"
+                    android:textColor="@{valid.checkSpecialPrice(data.special)? @color/light_gray: @color/v3_price_color}"
+                    android:textSize="@dimen/text_size_medium1"
+                    android:textStyle="bold"
+                    android:visibility="@{valid.checkSpecial(data.special)? View.VISIBLE:View.VISIBLE}"
+                    tools:text="$234" />
+            </LinearLayout>
+            <TextView
+                android:gravity="center"
+                style="@style/textInputLayoutStyle"
+                android:text="@{data.stock}"
+                android:textColor="@color/md_green_700"
+                android:textSize="12.0sp"
+                tools:text="InStock" />
+
+            <TextView
+                android:gravity="center"
+                style="@style/textInputLayoutStyle"
+                android:text="@{@string/manufacturer(data.manufacturer)}"
+                android:textColor="@color/product_page_text_color"
+                android:textSize="@dimen/text_size_small"
+                android:visibility="@{valid.checkForNull(data.manufacturer)?View.VISIBLE:View.GONE }"
+                tools:text="Manufacturer: Canon " />
+            <Button
+                android:id="@+id/checkProduct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/check_product"
+                />
+        </LinearLayout>
+    </ScrollView>
+
+</layout>

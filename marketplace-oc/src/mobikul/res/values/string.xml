@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">liliuniform</string>
+    <string name="facebook_app_id">262280949286136</string>
+    <string name="facebook_app_id_protocol">fb262280949286136</string>
+    <string name="app_store_url"><![CDATA[https://play.google.com/store/apps/details?id=com.brophone.app&hl=en]]></string>
+</resources>

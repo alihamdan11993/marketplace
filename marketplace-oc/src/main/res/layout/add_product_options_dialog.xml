@@ -1,0 +1,52 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/accent_color"
+            android:padding="@dimen/padding"
+            android:id="@+id/title"
+            android:text="@string/add_option"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/heading_size_large" />
+
+        <EditText
+            android:id="@+id/add_option"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/padding_6"
+            android:background="@drawable/border"
+            android:hint="@string/search_option"
+            android:padding="@dimen/padding"
+            android:textColor="@color/black" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/option_recyclerview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/card_elevetion_4"
+                android:layout_marginTop="@dimen/card_elevetion_4"
+                android:layout_marginEnd="@dimen/card_elevetion_4"
+                android:layout_marginBottom="@dimen/card_elevetion_4" />
+
+            <TextView
+                android:id="@+id/dataNotFound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:text="@string/data_not_found" />
+        </RelativeLayout>
+
+    </LinearLayout>
+</layout>

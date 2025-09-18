@@ -1,0 +1,291 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <CheckBox
+            android:id="@+id/cbOrderProduct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:visibility="visible"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margin5x">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:text="@string/product"
+                android:textColor="@color/gray"
+                android:textSize="@dimen/text_size_medium1"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_order_payment_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:textSize="@dimen/text_size_medium" />
+
+            <LinearLayout
+                android:id="@+id/option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_elevetion_4"
+                android:orientation="vertical" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:text="@string/model"
+                android:textColor="@color/gray"
+                android:textSize="@dimen/text_size_medium1"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/model"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:textSize="@dimen/text_size_medium" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:text="@string/price"
+                android:textColor="@color/gray"
+                android:textSize="@dimen/text_size_medium1"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tv_order_product_price"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:textSize="@dimen/text_size_medium" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:text="@string/qty"
+                android:textColor="@color/gray"
+                android:textSize="@dimen/text_size_medium1"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_order_product_qty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:paddingTop="@dimen/padding_6"
+                android:textSize="@dimen/text_size_medium" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:text="@string/subtotal"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/text_size_medium1"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_order_product_subtotal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:textSize="@dimen/text_size_medium" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llOrderStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:text="@string/order_status"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/text_size_medium1"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_order_product_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="siasas"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:textSize="@dimen/text_size_medium" />
+                </LinearLayout>
+
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/llTransactionStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:text="@string/transaction_status"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/text_size_medium1"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_order_product_transaction_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:textSize="@dimen/text_size_medium" />
+                </LinearLayout>
+
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/llTrackingNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible"
+                >
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:text="@string/tracking_number"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/text_size_medium1"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_order_product_tracking_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="4"
+                        android:paddingTop="@dimen/padding_6"
+                        android:textSize="@dimen/text_size_medium" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin5x"
+                android:background="@color/light_gray_color1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal"
+                android:padding="@dimen/margin5x">
+
+                <TextView
+                    android:id="@+id/return_order"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:gravity="center"
+                    android:padding="@dimen/margin5x"
+                    android:text="@string/return_request"
+                    android:textAlignment="center"
+                    android:textColor="@color/accent_color"
+                    android:textSize="@dimen/text_size_small"
+                    android:textStyle="bold" />
+
+                <View
+                    android:id="@+id/viewReturnAddCart"
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/light_gray_color1" />
+
+                <TextView
+                    android:id="@+id/reorder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:gravity="center"
+                    android:padding="@dimen/padding_6"
+                    android:text="@string/add_to_cart"
+                    android:textAlignment="center"
+                    android:textColor="@color/accent_color"
+                    android:textSize="@dimen/text_size_small"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/light_gray_color1" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>

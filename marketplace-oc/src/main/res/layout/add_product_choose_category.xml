@@ -1,0 +1,80 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import
+            alias="valid"
+            type="webkul.opencart.mobikul.marketplace.addProduct.helper.Utils" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.marketplace.addProduct.model.recurivecategorymodel.RecurisveCategory" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.marketplace.addProduct.handler.ChooseCategoryHandler" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="1px">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".2"
+                    android:onClick="@{(v)->handler.onClickCategory(data)}"
+                    android:padding="@dimen/padding_heading"
+                    android:tag="@{data.categoryId}"
+                    android:text="@{data.categoryName}"
+                    tools:text="Text" />
+
+                <LinearLayout
+                    android:id="@+id/select"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight=".9"
+                    android:orientation="horizontal">
+
+                    <CheckBox
+                        android:id="@+id/checkbox"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end"
+                        android:gravity="center"
+                        android:onClick="@{(v)->handler.onClickCheckBox(data)}"
+                        android:padding="@dimen/card_elevetion_4"
+                        android:visibility="@{valid.checkCount(data.count)?View.VISIBLE:View.GONE}" />
+
+                    <ImageView
+                        android:id="@+id/arrow"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:onClick="@{(v)->handler.onClickCategory(data)}"
+                        android:padding="@dimen/padding"
+                        android:visibility="@{valid.checkCount(data.count)?View.GONE:View.VISIBLE}"
+                        app:srcCompat="@drawable/ic_left" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</layout>

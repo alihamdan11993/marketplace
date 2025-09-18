@@ -1,0 +1,141 @@
+if (project.IS_HYPERLOCAL.equalsIgnoreCase("true")) {
+    apply plugin: 'com.android.library'
+} else {
+    apply plugin: 'com.android.application'
+    // apply plugin: 'io.fabric'
+    apply plugin: 'com.google.gms.google-services'
+    apply plugin: 'com.google.firebase.crashlytics'
+}
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-android-extensions'
+apply plugin: 'kotlin-kapt'
+android {
+
+    compileSdkVersion 32
+//    buildToolsVersion '27.0.3'
+    flavorDimensions "mobikul"
+    defaultConfig {
+        configurations.all {
+            resolutionStrategy { force 'androidx.core:core-ktx:1.6.0' }
+        }
+        vectorDrawables.useSupportLibrary = true
+        multiDexEnabled true
+        minSdkVersion 17
+        targetSdkVersion 32
+        ndkVersion = "23.1.7779620"
+    }
+    buildTypes {
+        if (project.IS_HYPERLOCAL.equalsIgnoreCase("true")) {
+
+        } else {
+            release {
+                debuggable false
+                minifyEnabled true
+                shrinkResources true
+                proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+//            proguardFile file('./proguard-project.txt')
+            }
+            debug {
+                debuggable true
+                minifyEnabled false
+                shrinkResources false
+                proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+//            proguardFile file('./proguard-project.txt')
+            }
+        }
+    }
+    dexOptions {
+        javaMaxHeapSize "2g"
+    }
+    lintOptions {
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }
+    productFlavors {
+        mobikul {
+            if (project.IS_HYPERLOCAL.equalsIgnoreCase("true")) {
+
+            } else {
+                applicationId "com.liliuni1990.liliuni2022"
+            }
+            resValue "string", "demo_username", ""
+            resValue "string", "demo_password", ""
+            buildConfigField "boolean", "isDemo", "false"
+            versionCode 2
+            versionName '2.0.0'
+        }
+
+    }
+
+    if (project.IS_HYPERLOCAL.equalsIgnoreCase("false")) {
+        bundle {
+            language {
+                // Specifies that the app bundle should not support
+                // configuration APKs for language resources. These
+                // resources are instead packaged with each base and
+                // dynamic feature APK.
+                enableSplit = false
+            }
+            density {
+                // This property is set to true by default.
+                enableSplit = false
+            }
+            abi {
+                // This property is set to true by default.
+                enableSplit = true
+            }
+        }
+    }
+    allprojects {
+        tasks.withType(JavaCompile) {
+            options.compilerArgs << "-Xlint:deprecation"
+        }
+    }
+    configurations {
+        cleanedAnnotations
+        compile.exclude group: 'org.jetbrains', module: 'annotations'
+    }
+
+    dataBinding {
+        enabled = true
+    }
+    aaptOptions {
+        additionalParameters "--no-version-vectors"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+}
+allprojects {
+    tasks.withType(JavaCompile) {
+        options.compilerArgs << "-Xlint:deprecation"
+    }
+}
+
+kapt {
+    correctErrorTypes true
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    //    compile project(':mobikulOC')
+    if (project.IS_MOBIKUL.equalsIgnoreCase("false")) {
+        implementation project(':mobikulOC')
+    }
+//    kapt "androidx.databinding:databinding-compiler:3.2.0"
+//    kapt 'com.android.databinding:compiler:3.2.0'
+    //noinspection GradleCompatible
+    implementation 'com.google.android.gms:play-services-maps:17.0.0'
+    //noinspection GradleCompatible
+    implementation 'androidx.appcompat:appcompat:1.0.0-beta01'
+    implementation 'com.github.PhilJay:MPAndroidChart:v2.2.4'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+}
+repositories {
+    mavenCentral()
+}

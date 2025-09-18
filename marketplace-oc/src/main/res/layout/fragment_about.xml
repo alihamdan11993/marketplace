@@ -1,0 +1,237 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.model.sellerprofilemodel.SellerProfile" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.marketplace.handlers.SellerProfileAboutHandler" />
+        <import type="android.view.View" />
+    </data>
+
+    <RelativeLayout xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context="webkul.opencart.mobikul.marketplace.fragment.About">
+
+        <ScrollView
+            android:id="@+id/ll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/padding"
+                android:elevation="@dimen/card_elevetion_2"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:id="@+id/banner_image"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentBottom="true"
+                            android:foreground="#55000000"
+                            android:scaleType="centerCrop"
+                            android:visibility="@{(data.companybanner==null | data.companybanner.equals(``)  )? View.GONE:View.VISIBLE}"
+                            app:loadImage="@{data.companybanner}"
+                            app:srcCompat="@drawable/placeholder"
+                            tools:src="@drawable/placeholder" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/company_logo"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginLeft="@dimen/padding_6"
+                            android:layout_marginTop="@dimen/padding_6"
+                            android:scaleType="fitXY"
+                            android:visibility="@{(data.companylogo==null | data.companylogo.equals(``)  )? View.GONE:View.VISIBLE}"
+                            app:loadImage="@{data.companylogo}"
+                            app:srcCompat="@drawable/placeholder" />
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/profile_image"
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/padding"
+                            app:loadImage="@{data.avatar}" />
+                    </RelativeLayout>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/margin5x"
+                        android:text="@{data.fullName}"
+                        android:textAlignment="center"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/heading_size_medium"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/margin5x"
+                        android:text="@{data.fullAddress}"
+                        android:textAlignment="center"
+                        android:textColor="@color/accent_color"
+                        android:textSize="@dimen/heading_size_medium" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding"
+                        android:text="@string/about_shop"
+                        android:textAlignment="center"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/heading_size_medium"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/margin5x"
+                        android:layout_marginRight="@dimen/margin5x"
+                        android:id="@+id/webView"/>
+
+<!--                    <WebView-->
+<!--                        android:id="@+id/webView"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_marginLeft="@dimen/margin5x"-->
+<!--                        android:layout_marginRight="@dimen/margin5x" />-->
+
+                    <TextView
+                        android:id="@+id/aboutSeller"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/margin5x"
+                        android:layout_marginRight="@dimen/margin5x"
+                        android:text="@{data.companydescription}"
+                        android:textSize="@dimen/heading_size_small"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/social_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/padding_6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/margin5x"
+                        android:paddingLeft="@dimen/padding"
+                        android:paddingRight="@dimen/padding"
+                        android:text="@string/average_rating"
+                        android:textAlignment="center"
+                        android:textSize="@dimen/text_size_medium"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/averageRating"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="@dimen/margin5x" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="@dimen/margin5x"
+                            android:onClick="@{(v)->handler.onClickSellerReview(v, data.feedbacks)}">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="@dimen/margin5x"
+                                android:paddingStart="@dimen/padding"
+                                android:paddingEnd="@dimen/padding_6"
+                                android:text="@string/seller_reviews"
+                                android:textSize="@dimen/text_size_medium" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:layout_marginBottom="@dimen/margin5x"
+                                android:drawableEnd="@drawable/right_arrow"
+                                android:paddingRight="@dimen/padding"
+                                android:text="@{data.feedbackSize}"
+                                android:textSize="@dimen/text_size_medium"
+                                android:textStyle="bold" />
+
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!--<RatingBar-->
+                    <!--android:layout_width="wrap_content"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:layout_margin="@dimen/padding"-->
+                    <!--android:max="5"-->
+                    <!--android:numStars="5"-->
+                    <!--android:rating="@{mAdapterList.averageRating}"-->
+                    <!--style="?android:attr/ratingBarStyleSmall"-->
+                    <!--android:stepSize="5"/>-->
+
+                    <TextView
+                        android:id="@+id/button3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/padding"
+                        android:onClick="@{(v)->handler.onClickWriteReview(v,data)}"
+                        android:padding="@dimen/padding"
+                        android:text="@string/make_a_review"
+                        android:textAlignment="center"
+                        android:textColor="@color/accent_color"
+                        android:textStyle="bold" />
+
+                    <com.google.android.gms.maps.MapView
+                        android:id="@+id/mapView"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:layout_margin="@dimen/padding" />
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </ScrollView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/contact_us"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="@dimen/padding_heading"
+            android:onClick="@{()->handler.onClickContactUs()}"
+            app:srcCompat="@drawable/contact_us" />
+
+    </RelativeLayout>
+
+</layout>

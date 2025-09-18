@@ -1,0 +1,487 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import
+            alias="valid"
+            type="webkul.opencart.mobikul.utils.Validation" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.handlers.GuestCheckoutHandler" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.twoWayBindingModel.GuestCheckoutModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:id="@+id/registerScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/billing_checkout_continue"
+            android:layout_below="@+id/appbar"
+            android:fillViewport="true">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:context="com.webkul.mcom.CreateAccountActivity">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    app:cardCornerRadius="0dp">
+
+                    <LinearLayout
+                        android:id="@+id/mainContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentTop="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/registerHeading"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginBottom="5dp"
+                            android:padding="10dp"
+
+                            android:text="@string/signupFormHeading"
+                            android:textAppearance="?android:attr/textAppearanceLarge"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="#FFFFFF"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="5dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_alignParentTop="true"
+                                    android:layout_marginBottom="@dimen/padding_heading"
+                                    android:text="@string/your_personal_details"
+                                    android:textColor="#424242"
+                                    android:textSize="@dimen/text_size_medium"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/customer_group"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/customer_group"
+                                    android:textAppearance="?android:attr/textAppearanceMedium"
+                                    android:visibility="gone" />
+
+                                <RadioGroup
+                                    android:id="@+id/group_id"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:visibility="gone">
+
+                                    <RadioButton
+                                        android:id="@+id/yes1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/default1" />
+
+                                    <RadioButton
+                                        android:id="@+id/no1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:checked="true"
+                                        android:text="@string/special" />
+                                </RadioGroup>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/lableSignupFormFirstNameTitle"
+                                    />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/fnameTV"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/firstname"
+                                        style="@style/edittxtStyle"
+                                        android:text="@={data.firstName}"
+                                        android:hint="@string/signupFormFirstNameTitle"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/lableSignupFormLastNameTitle" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/lnameTV"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/lastname"
+                                        style="@style/edittxtStyle"
+                                        android:hint="@string/signupFormLastNameTitle"
+                                        android:text="@={data.lastName}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/lableSignupEmailAddress" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/emailAddressTV"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/email_address"
+                                        style="@style/edittxtStyle"
+                                        android:inputType="textEmailAddress"
+                                        android:hint="@string/accinfoemailTitle"
+                                        android:text="@={data.email}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/labelTelephone" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/telephoneTv"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/telephone"
+                                        style="@style/edittxtStyle"
+                                        android:inputType="number"
+                                        android:hint="@string/telephone"
+                                        android:text="@={data.telephone}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/fax" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/faxTV"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/fax"
+                                        style="@style/edittxtStyle"
+                                        android:hint="@string/fax"
+                                        android:inputType="number"
+                                        android:text="@={data.fax}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                            </LinearLayout>
+
+                            <TextView android:id="@+id/addBookheading"
+                                android:layout_width="fill_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="@dimen/padding_heading"
+                                android:layout_marginTop="@dimen/padding_heading"
+                                android:text="@string/your_address"
+                                android:textColor="#424242"
+                                android:textSize="@dimen/text_size_medium"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/addrDataContainer"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical"
+                                tools:context="com.webkul.mcom.DashboardActivity">
+
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/company" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/addBookCompanyTitle"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/addBookCompanyValue"
+                                        style="@style/edittxtStyle"
+                                        android:text="@={data.company}"
+                                        android:hint="@string/company"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/labelAddress_1" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/addBookStreetAddTitle"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/addBookStreetAddValue"
+                                        style="@style/edittxtStyle"
+                                        android:hint="@string/address_1"
+                                        android:text="@={data.address1}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/address_2" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/addBookStreetAddSecondTitle"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/addBookStreetAddSecondValue"
+                                        style="@style/edittxtStyle"
+                                        android:hint="@string/address_2"
+                                        android:text="@={data.address2}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/lableCity" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/addBookCityTitle"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/addBookCityValue"
+                                        style="@style/edittxtStyle"
+                                        android:hint="@string/city"
+                                        android:text="@={data.city}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/labelZip" />
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/addBookZipTitle"
+                                    style="@style/textInputLayoutStyle"
+                                    app:hintEnabled="false"
+                                    >
+                                    <EditText
+                                        android:id="@+id/addBookZipValue"
+                                        style="@style/edittxtStyle"
+                                        android:hint="@string/zip"
+                                        android:text="@={data.zip}"
+                                        />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/labelCountry" />
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_8"
+                                    android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp">
+
+                                    <Spinner
+                                        android:id="@+id/countrySpinner"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:spinnerMode="dropdown" />
+                                </LinearLayout>
+
+                                <TextView
+                                    style="@style/editTextLabelStyle"
+                                    android:text="@string/labelState" />
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_8"
+                                    android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp">
+                                    <Spinner
+                                        android:id="@+id/statesSpinner"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:spinnerMode="dropdown" />
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/passwordLayout"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="5dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/your_password"
+                                    android:textAppearance="?android:attr/textAppearanceLarge"
+                                    android:visibility="gone" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:orientation="vertical"
+                                    android:padding="5dp"
+                                    android:visibility="gone">
+
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        android:id="@+id/password_TV"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentStart="true"
+                                        android:layout_alignParentTop="true">
+
+                                        <EditText
+                                            android:id="@+id/password"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_marginTop="30dp"
+                                            android:background="@drawable/border"
+                                            android:hint="@string/signupFormPasswordTitle"
+                                            android:inputType="textPassword"
+                                            android:padding="@dimen/padding_6"
+                                            android:singleLine="true"
+                                            android:textColorHint="#9F9F9F" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        android:id="@+id/confirm_password_tv"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentStart="true"
+                                        android:layout_alignParentTop="true"
+                                        android:layout_marginTop="@dimen/padding">
+
+                                        <EditText
+                                            android:id="@+id/confirmation"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_marginTop="30dp"
+                                            android:background="@drawable/border"
+                                            android:hint="@string/signupFormConfPasswordTitle"
+                                            android:inputType="textPassword"
+                                            android:padding="@dimen/padding_6"
+                                            android:singleLine="true"
+                                            android:textColorHint="#9F9F9F" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/padding_heading"
+                                android:text="@string/checkout_guest"
+                                android:textAppearance="?android:attr/textAppearanceLarge"
+                                android:textSize="@dimen/heading_size_small" />
+
+                            <RadioGroup
+                                android:id="@+id/is_subscribed"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/margin_8"
+                                android:orientation="horizontal"
+                                android:visibility="visible">
+
+
+                                <RadioButton
+                                    android:id="@+id/yes"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="true"
+                                    android:text="@string/yes" />
+
+                                <RadioButton
+                                    android:id="@+id/no"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/no" />
+                            </RadioGroup>
+
+                            <CheckBox
+                                android:id="@+id/tAndC"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="14dp"
+                                android:text="@string/i_have_read_and_agree_to_the_privacy_policy_"
+                                android:visibility="gone" />
+
+                            <CheckBox
+                                android:id="@+id/sameBillingAndDelivery"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="14dp"
+                                android:text="@string/my_delivery_and_billing_addresses_are_the_same_"
+                                android:visibility="gone" />
+
+                            <Button
+                                android:id="@+id/register"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:onClick="createPost"
+                                android:padding="@dimen/button_padding"
+                                android:text="@string/signupFormRegisterTitle"
+                                android:textColor="#FFFFFF"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true" />
+
+            </RelativeLayout>
+        </ScrollView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/billing_checkout_continue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="@dimen/card_elevetion_4"
+            android:onClick="@{(v)->handler.onClickGuestCheckout(v,data)}"
+            android:padding="@dimen/button_padding"
+            android:text="@string/continue1" />
+    </RelativeLayout>
+
+</layout>

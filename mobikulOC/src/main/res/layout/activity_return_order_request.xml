@@ -1,0 +1,269 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="webkul.opencart.mobikul.activity.ReturnOrderRequest">
+
+    <data>
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.handlers.ReturnOrderRequestHandler" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.model.returnorderrequestmodel.ReturnOrderRequest" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ScrollView
+                android:id="@+id/scrollView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_above="@+id/submit"
+                android:layout_marginBottom="@dimen/padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/activity_vertical_margin">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/padding"
+                        android:paddingBottom="@dimen/padding"
+                        android:text="@string/order_information"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_size_large" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/lableSignupFormFirstNameTitle"
+                        />
+                    <EditText
+                        android:id="@+id/fname"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/signupFormFirstNameTitle"
+                        android:text="@{data.firstname}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/lableSignupFormLastNameTitle"
+                        />
+                    <EditText
+                        android:id="@+id/lname"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/signupFormLastNameTitle"
+                        android:text="@{data.lastname}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/lableSignupEmailAddress"
+                        />
+                    <EditText
+                        android:id="@+id/email"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/email"
+                        android:text="@{data.email}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/labelTelephone"
+                        />
+                    <EditText
+                        android:id="@+id/telephone"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/telephone"
+                        android:text="@{data.telephone}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/labelOrderId"
+                        />
+                    <EditText
+                        android:id="@+id/order_id"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/order_id"
+                        android:text="@{data.orderId}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/order_date"
+                        />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="@dimen/spacing_generic">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".3"
+                            android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/date_added"
+                                style="@style/edittxtStyle"
+                                android:gravity="center"
+                                android:layout_marginTop="0dp"
+                                android:hint="@string/order_date"
+                                android:text="@{data.dateOrdered}" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".9"
+                            android:layout_marginStart="@dimen/spacing_generic"
+                            android:background="@drawable/border"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/select_date"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:srcCompat="@drawable/date_calender" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/fab_margin"
+                        android:paddingTop="@dimen/padding"
+                        android:paddingBottom="@dimen/padding"
+                        android:text="@string/product_info"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_size_large" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/labelProductName"
+                        />
+                    <EditText
+                        android:id="@+id/product_name"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/product_name"
+                        android:text="@{data.product}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/labelProductCode_"
+                        />
+                    <EditText
+                        android:id="@+id/product_code"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/product_code_"
+                        android:text="@{data.model}" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/quantity"
+                        />
+                    <EditText
+                        android:id="@+id/product_qty"
+                        style="@style/edittxtStyle"
+                        android:hint="@string/quantity"
+                        android:text="1" />
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/reason_of_return"
+                        />
+
+                    <Spinner
+                        android:id="@+id/reason"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"/>
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/product_is_opened"
+                        />
+                    <RadioGroup
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:paddingRight="@dimen/margin5x">
+
+                        <RadioButton
+                            android:id="@+id/yes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+                            android:text="@string/yes" />
+
+                        <RadioButton
+                            android:id="@+id/no"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+                            android:checked="true"
+                            android:text="@string/no" />
+                    </RadioGroup>
+
+                    <TextView
+                        style="@style/editTextLabelStyle"
+                        android:text="@string/faulty_other_details"
+                        />
+                    <EditText
+                        android:id="@+id/comment"
+                        style="@style/edittxtStyle"
+                        android:layout_height="wrap_content"
+                        android:maxLines="10"
+                        android:minLines="5"
+                        android:lines="5"
+                        android:inputType="textMultiLine"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="top"
+                        android:hint="@string/faulty_other_details"
+                        android:textAlignment="viewStart"
+                        tools:ignore="RtlCompat" />
+                </LinearLayout>
+
+            </ScrollView>
+
+            <Button
+                android:id="@+id/submit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:onClick="@{(v)->handler.onClickSubmit()}"
+                android:padding="@dimen/padding_heading"
+                android:text="@string/submit"
+                android:textSize="@dimen/text_size_medium"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</layout>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.text.Html" />
+        <import type="android.view.View" />
+        <variable
+            name="viewmodel"
+            type="webkul.opencart.mobikul.contactus.viewmodel.ContactUsViewModel" />
+        <variable
+            name="storeLocation"
+            type="webkul.opencart.mobikul.contactus.model.GetStoreLocationResponse" />
+        <variable
+            name="contactUsForm"
+            type="webkul.opencart.mobikul.contactus.model.ContactUsForm" />
+    </data>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="@dimen/margin_8"
+                >
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@string/our_location"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_size_large"
+                    />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:storeImage="@{storeLocation}"
+                    android:scaleType="fitXY"
+                    android:visibility="@{storeLocation.image.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/view_google_map"
+                    android:textColor="@color/white"
+                    android:background="@color/red_btn_bg_pressed_color"
+                    android:padding="@dimen/margin_8"
+                    android:gravity="center"
+                    android:drawableStart="@drawable/layer_ic_location_on_black_24dp"
+                    android:onClick="@{()->viewmodel.onClickOpenMap()}"
+                    android:visibility="@{storeLocation.geolocation.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    android:layout_marginTop="@dimen/margin_8"
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    style="@style/textInputLayoutStyle"
+                    android:text="@{storeLocation.store}"
+                    tools:text="Store"
+                    android:padding="@dimen/margin5x"
+                    android:textColor="@color/black"
+                    android:visibility="@{storeLocation.store.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@{storeLocation.address == null ? &quot;&quot; : Html.fromHtml(storeLocation.address)}"
+                    tools:text="Address"
+                    android:padding="@dimen/margin5x"
+                    android:textColor="@color/gray"
+                    android:visibility="@{storeLocation.address.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:padding="@dimen/margin5x"
+                    android:textColor="@color/black"
+                    android:text="@string/telephone"
+                    android:visibility="@{storeLocation.telephone.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@{storeLocation.telephone}"
+                    android:textColor="@color/gray"
+                    tools:text="@string/telephone"
+                    android:padding="@dimen/margin5x"
+                    android:visibility="@{storeLocation.telephone.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:padding="@dimen/margin5x"
+                    android:textColor="@color/black"
+                    android:text="@string/fax"
+                    android:visibility="@{storeLocation.fax.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@{storeLocation.fax}"
+                    android:textColor="@color/gray"
+                    tools:text="@string/fax"
+                    android:padding="@dimen/margin5x"
+                    android:visibility="@{storeLocation.fax.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:padding="@dimen/margin5x"
+                    android:textColor="@color/black"
+                    android:text="@string/opening_times"
+                    android:visibility="@{storeLocation.open.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@{storeLocation.open}"
+                    android:textColor="@color/gray"
+                    tools:text="@string/opening_times"
+                    android:padding="@dimen/margin5x"
+                    android:visibility="@{storeLocation.open.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:padding="@dimen/margin5x"
+                    android:textColor="@color/black"
+                    android:text="@string/comment"
+                    android:visibility="@{storeLocation.comment.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@{storeLocation.comment == null ? &quot;&quot; : Html.fromHtml(storeLocation.comment)}"
+                    android:textColor="@color/gray"
+                    tools:text="@string/comment"
+                    android:padding="@dimen/margin5x"
+                    android:visibility="@{storeLocation.comment.equals(&quot;&quot;) ? View.GONE : View.VISIBLE}"
+                    />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/light_gray"
+                    android:layout_marginTop="@dimen/margin_8"
+                    android:layout_marginBottom="@dimen/margin_8"
+                    />
+                <TextView
+                    style="@style/textInputLayoutStyle"
+                    android:text="@string/contact_form"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_size_large"
+                    android:gravity="center"
+                    />
+                <TextView
+                    style="@style/editTextLabelStyle"
+                    android:text="@string/lableContactUsYourName"
+                    />
+
+                <EditText
+                    style="@style/edittxtStyle"
+                    android:text="@={contactUsForm.name}"
+                    />
+                <TextView
+                    style="@style/editTextLabelStyle"
+                    android:text="@string/lableSignupEmailAddress"
+                    />
+                <EditText
+                    style="@style/edittxtStyle"
+                    android:text="@={contactUsForm.email}"
+                    />
+                <TextView
+                    style="@style/editTextLabelStyle"
+                    android:text="@string/lableContactUsEnquiry"
+                    />
+                <EditText
+                    style="@style/edittxtStyle"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:text="@={contactUsForm.enquiry}"
+                    android:singleLine="false"
+                    android:lines="3"
+                    android:maxLines="3"
+                    android:minLines="3"
+                    />
+                <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/submit"
+                    android:onClick="@{()->viewmodel.onClickSubmitContactUsForm()}"
+                    />
+
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+</layout>

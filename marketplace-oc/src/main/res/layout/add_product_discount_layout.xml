@@ -1,0 +1,137 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.marketplace.addProduct.model.discountrequestmodel.DiscountReqModel" />
+    </data>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:text="@string/customer_group"
+                android:textSize="@dimen/text_size_medium" />
+
+            <Spinner
+                android:id="@+id/customer_grp_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp" />
+
+            <TextView
+                android:id="@+id/qty_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:text="@string/quantity"
+                android:textSize="@dimen/text_size_medium" />
+
+            <EditText
+                android:id="@+id/qty_edt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/border"
+                android:padding="@dimen/padding"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:text="@={data.quantity}" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:text="@string/priority"
+                android:textSize="@dimen/text_size_medium" />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/border"
+                android:padding="@dimen/padding"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:text="@={data.priority}" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:text="@string/price"
+                android:textSize="@dimen/text_size_medium" />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/border"
+                android:padding="@dimen/padding"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:text="@={data.price}" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:text="@string/start_date"
+                android:textSize="@dimen/text_size_medium" />
+
+            <EditText
+                android:id="@+id/start_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/border"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:padding="@dimen/padding"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:text="@={data.dateStarted}" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:text="@string/end_date"
+                android:textSize="@dimen/text_size_medium" />
+
+            <EditText
+                android:id="@+id/end_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/border"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:padding="@dimen/padding"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:text="@={data.dateEnd}" />
+
+            <Button
+                android:id="@+id/remove"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:padding="@dimen/padding"
+                android:text="@string/remove"
+                android:textColor="@color/white" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</layout>

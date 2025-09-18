@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:padding="0dp">
+
+    <RelativeLayout
+        android:id="@+id/heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#2594D1"
+        android:padding="3dp">
+
+        <TextView
+            android:id="@+id/totalHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:gravity="center_horizontal"
+            android:padding="2dp"
+            android:singleLine="true"
+            android:text="Total"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:id="@+id/totalHeadingValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/totalHeading"
+            android:layout_centerHorizontal="true"
+            android:padding="2dp"
+            android:text="swdewde0"
+
+            android:textColor="@android:color/white" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/iconPart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#30A3E1"
+        android:padding="5dp">
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/ic_order"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:id="@+id/totalValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/icon"
+            android:layout_centerHorizontal="true"
+            android:maxLength="8"
+            android:maxLines="1"
+            android:minLines="1"
+            android:text="3"
+            android:textColor="@android:color/white" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/viewMore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#46ADE4"
+        android:onClick="viewMore"
+        android:padding="@dimen/padding"
+        android:text="@string/view_more"
+        android:textColor="@android:color/white"
+        android:visibility="gone" />
+</LinearLayout>

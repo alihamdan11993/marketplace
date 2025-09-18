@@ -1,0 +1,33 @@
+package webkul.opencart.mobikul.model.getproduct
+
+data class TimeSlot(
+    val wk_hyperlocal_addon_friday_ltime: String?,
+    val wk_hyperlocal_addon_friday_status: String?,
+    val wk_hyperlocal_addon_friday_stime: String?,
+    val wk_hyperlocal_addon_friday_store_pickup: String?,
+    val wk_hyperlocal_addon_monday_ltime: String?,
+    val wk_hyperlocal_addon_monday_status: String?,
+    val wk_hyperlocal_addon_monday_stime: String?,
+    val wk_hyperlocal_addon_monday_store_pickup: String?,
+    val wk_hyperlocal_addon_saturday_ltime: String?,
+    val wk_hyperlocal_addon_saturday_status: String?,
+    val wk_hyperlocal_addon_saturday_stime: String?,
+    val wk_hyperlocal_addon_saturday_store_pickup: String?,
+    val wk_hyperlocal_addon_status: String?,
+    val wk_hyperlocal_addon_sunday_ltime: String?,
+    val wk_hyperlocal_addon_sunday_status: String?,
+    val wk_hyperlocal_addon_sunday_stime: String?,
+    val wk_hyperlocal_addon_sunday_store_pickup: String?,
+    val wk_hyperlocal_addon_thursday_ltime: String?,
+    val wk_hyperlocal_addon_thursday_status: String?,
+    val wk_hyperlocal_addon_thursday_stime: String?,
+    val wk_hyperlocal_addon_thursday_store_pickup: String?,
+    val wk_hyperlocal_addon_tuesday_ltime: String?,
+    val wk_hyperlocal_addon_tuesday_status: String?,
+    val wk_hyperlocal_addon_tuesday_stime: String?,
+    val wk_hyperlocal_addon_tuesday_store_pickup: String?,
+    val wk_hyperlocal_addon_wednesday_ltime: String?,
+    val wk_hyperlocal_addon_wednesday_status: String?,
+    val wk_hyperlocal_addon_wednesday_stime: String?,
+    val wk_hyperlocal_addon_wednesday_store_pickup: String?
+)

@@ -1,0 +1,75 @@
+//--------------------Configuration Guide OpenCart MarketPlace & Appbuilder---------------------------//
+
+1) Enter Your Base Url,Api key,Application_Id & Api Password
+
+   PackageName: webkul.opencart.mobikul.Helper
+   Class: Constants
+   Fields: BASE_URL,API_USERNAME & API_PASSWORD,Application_ID, version code, version naem, remove demo credentials, remove fb id, set isDemo variable value as false
+   check http or https in manifest file
+   remove signingConfigs blog from gradle file
+
+2) Integrate Push Notification add Client google-service.json
+
+   For MarketPlace:
+   Go to: Project level>>Expand marketplace-oc>>Expand mobikul>>update google-service.json
+
+   For Appbuilder:
+   Go to: Project level>>Expand mobikul-oc>>Expand mobikul>>update google-service.json
+
+3) Change Color code
+
+   For MarketPlace:
+   Go to: Project level>>Expand marketplace-oc>>Expand mobikul>>Expand values>>Select colors.xml change (primary_color,dark_primary_color,accent_color)
+
+   For Appbuilder:
+   Go to: Project level>>Expand mobikul-oc>>Expand mobikul>>Expand values>>Select colors.xml change (primary_color,dark_primary_color,accent_color)
+
+4) Change Application Title
+
+   For MarketPlace:
+   Go to: Project level>>Expand marketplace-oc>>Expand mobikul>>Expand values>>Select string.xml & strings.xml update app_name index
+
+   For Appbuilder:
+   Go to: Project level>>Expand mobikul-oc>>Expand mobikul>>Expand values>>Select string.xml & strings.xml update app_name index
+
+   for deep linking change url in string.xm file
+   remove fb ids
+   change client id & map key from google-service.json
+   If original google-service.json file doesn't exist, them set them with "dummy" string
+
+
+5) Change Launcher icon
+
+ For MarketPlace:
+   Go to: Project level>>Expand marketplace-oc>>Expand main>>Expand res>>Select mipmap folder update ic_launcher
+
+   For Appbuilder:
+   Go to: Project level>>Expand mobikul-oc>>Expand main>>Expand res>>Select drawable folder update ic_launcher
+
+6) Change Splash Screen & Placeholder
+
+ For MarketPlace:
+   Go to: Project level>>Expand marketplace-oc>>Expand mobikul>>Expand res>>Select drawable folder update splash_screen & placeholder
+
+   For Appbuilder:
+   Go to: Project level>>Expand mobikul-oc>>Expand mobikul>>Expand res>>Select drawable folder update splash_screen & placeholder
+
+7) Change Dashboard image --> you can skip this point
+
+Go to: Project level>>Expand mobikul-oc>>Expand mobikul>>Expand res>>Select drawable folder update navigation_drawer_header_bg --> skip
+
+8) Change status icon
+
+Go to: Project level>>Expand mobikul-oc>>Expand mobikul>>Expand res>>Select drawable folder update status
+
+9) Remove Social Login
+,
+Remove social login library from code.
+Build.gradle (mobikuloc) --> remove line --> implementation project(path: ':mobikulsociallogin')
+settings.gradle (mobikuloc) --> remove line --> include ':mobikulsociallogin'
+delete mobikulsociallogin folder
+
+
+10) Don't forget to update version Code of client application to 1.0 in the build.gradle file while upadating application id in both Opencart MarketPlace & AppBuilder
+
+11) To change the color of toolbar icon, 'color_toolbar' & for text color, 'icon_color'

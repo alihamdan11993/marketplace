@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="webkul.opencart.mobikul.model.sellerprofilemodel.Feedback" />
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/margin_15"
+        android:paddingVertical="@dimen/margin_15">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/smallTextStyle_"
+                android:layout_width="wrap_content"
+                android:text="@{model.nickname}"
+                android:drawablePadding="@dimen/margin5x"
+                android:gravity="center_vertical"
+                android:textColor="@color/black"
+                tools:text="Customer name"
+                app:drawableStartCompat="@drawable/user_gray_selected" />
+
+            <TextView
+                style="@style/smallTextStyle_"
+                android:layout_width="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:gravity="center_vertical"
+                android:drawablePadding="@dimen/margin5x"
+                android:text="@{model.createdate}"
+                android:textColor="@color/black"
+                tools:text="12-12-12"
+                app:drawableStartCompat="@drawable/calender" />
+        </RelativeLayout>
+
+        <TextView
+            style="@style/smallTextStyle_"
+            android:text="@{model.review}"
+            android:textColor="@color/black"
+            />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_review_attributes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_width_1"
+            android:background="@color/light_gray" />
+
+    </LinearLayout>
+</layout>

@@ -1,0 +1,150 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottome_navigation"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/bottom_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/home_ll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight=".25"
+                android:background="?attr/selectableItemBackground"
+                android:onClick="@{(v)->handler.onClickHome(v)}"
+                android:orientation="vertical"
+                android:padding="@dimen/margin5x">
+
+                <ImageView
+                    android:id="@+id/bottom_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin5x"
+                    app:srcCompat="@drawable/bottom_home" />
+
+                <TextView
+                    android:id="@+id/bottom_home_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home"
+                    android:textAlignment="center"
+                    android:textColor="@color/gray"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/category_ll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight=".25"
+                android:background="?attr/selectableItemBackground"
+                android:onClick="@{(v)->handler.onClickCategory(v)}"
+                android:orientation="vertical"
+                android:padding="@dimen/margin5x">
+
+                <ImageView
+                    android:id="@+id/bottom_category"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin5x"
+                    app:srcCompat="@drawable/bottom_category" />
+
+                <TextView
+                    android:id="@+id/bottom_category_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/category_"
+                    android:textAlignment="center"
+                    android:textColor="@color/gray"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+            <!--android:background="@drawable/ripple_effect"-->
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/notification_ll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight=".25"
+                android:background="?attr/selectableItemBackground"
+                android:onClick="@{(v)->handler.onClickNotification(v)}"
+                android:orientation="vertical"
+                android:padding="@dimen/margin5x">
+
+                <ImageView
+                    android:id="@+id/bottom_notification"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin5x"
+                    app:srcCompat="@drawable/bottom_notification" />
+
+                <TextView
+                    android:id="@+id/bottom_notification_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/notification_menu_title"
+                    android:textAlignment="center"
+                    android:textColor="@color/gray"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/profile_ll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight=".25"
+                android:background="?attr/selectableItemBackground"
+                android:onClick="@{()->handler.onClickAccount()}"
+                android:orientation="vertical"
+                android:padding="@dimen/margin5x">
+
+                <ImageView
+                    android:id="@+id/bottom_account"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin5x"
+                    app:srcCompat="@drawable/bottom_user" />
+
+                <TextView
+                    android:id="@+id/bottom_profile_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile"
+                    android:textAlignment="center"
+                    android:textColor="@color/gray"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <data>
+
+        <import type="android.R.color" />
+
+        <import
+            alias="valid"
+            type="webkul.opencart.mobikul.utils.Validation" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.handlers.BottomNavigationHandler" />
+
+    </data>
+</layout>

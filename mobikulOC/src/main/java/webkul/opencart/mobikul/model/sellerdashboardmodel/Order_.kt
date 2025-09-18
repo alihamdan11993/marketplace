@@ -1,0 +1,16 @@
+package webkul.opencart.mobikul.model.sellerdashboardmodel
+
+
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+
+class Order_ {
+
+    @SerializedName("label")
+    @Expose
+    var label: String? = null
+    @SerializedName("data")
+    @Expose
+    var data: List<List<Int>>? = null
+
+}

@@ -1,0 +1,763 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".marketplace.AddProduct.Activity.Data">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import
+            alias="valid"
+            type="webkul.opencart.mobikul.utils.Validation" />
+
+        <import type="android.R.color" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.marketplace.addProduct.model.datamodel.Data_" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.marketplace.addProduct.handler.DataHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_above="@+id/submit"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        >
+<!--                        android:visibility="@{valid.validate(data.model)?View.VISIBLE:View.GONE}"
+-->
+                        <TextView
+                            android:id="@+id/model"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="8dp"
+                            android:text="@string/model_" />
+
+                        <ImageView
+                            android:id="@+id/asterisk"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_toRightOf="@+id/model"
+                            app:srcCompat="@drawable/asterisk_mark"
+                            tools:ignore="MissingConstraints" />
+                    </RelativeLayout>
+
+                    <EditText
+                        android:id="@+id/model_et"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:focusedByDefault="true"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.model}" />
+                    <!--
+                        android:visibility="@{valid.validate(data.model)? View.VISIBLE : View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/sku"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/sku"
+                        android:visibility="@{data.is_sku?View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.sku)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.sku}"
+                        android:visibility="@{data.is_sku?View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.sku)?View.VISIBLE:View.GONE}" -->
+
+                    <TextView
+                        android:id="@+id/upc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/upc"
+                        android:visibility="@{data.is_upc ? View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.upc)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.upc}"
+                        android:visibility="@{data.is_upc ? View.VISIBLE:View.GONE}" />
+                    <!--
+                        android:visibility="@{valid.validate(data.upc)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/ean"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/ean"
+                        android:visibility="@{data.is_ean ? View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.ean)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.ean}"
+                        android:visibility="@{data.is_ean ? View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.ean)?View.VISIBLE:View.GONE}" -->
+
+                    <TextView
+                        android:id="@+id/jan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/jan"
+                        android:visibility="@{data.is_jan ? View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.jan)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.jan}"
+                        android:visibility="@{data.is_jan ? View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.jan)?View.VISIBLE:View.GONE}" -->
+
+                    <TextView
+                        android:id="@+id/isbn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/isbn"
+                        android:visibility="@{data.is_isbn? View.VISIBLE:View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.isbn)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.isbn}"
+                        android:visibility="@{data.is_isbn ? View.VISIBLE:View.GONE}" />
+                    <!--
+                        android:visibility="@{valid.validate(data.isbn)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/mpn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/mpn"
+                        android:visibility="@{data.is_mpn ? View.VISIBLE:View.GONE}"  />
+                    <!--
+                        android:visibility="@{valid.validate(data.mpn)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.mpn}"
+                        android:visibility="@{data.is_mpn ? View.VISIBLE:View.GONE}"  />
+                    <!--
+                        android:visibility="@{valid.validate(data.mpn)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/location"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/location"
+                        android:visibility="@{data.is_location ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.location)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.location}"
+                        android:visibility="@{data.is_location ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.location)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/price"
+                        android:visibility="@{data.is_price ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.price)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.price}"
+                        android:visibility="@{data.is_price ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.price)?View.VISIBLE:View.GONE}" -->
+
+                    <TextView
+                        android:id="@+id/tax"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/tax_class"
+                        android:visibility="@{data.is_tax_class_id ? View.VISIBLE:View.GONE}"
+                        />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:visibility="@{data.is_tax_class_id ? View.VISIBLE:View.GONE}"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginRight="8dp">
+
+                        <Spinner
+                            android:id="@+id/tax_class"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+                   <!-- <Spinner
+                        android:id="@+id/tax_class"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        />-->
+
+                    <TextView
+                        android:id="@+id/quantity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/quantity"
+                        android:visibility="@{data.is_quantity ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.quantity)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.quantity}"
+                        android:visibility="@{data.is_quantity ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.quantity)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/min_quantity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/min_quantity"
+                        android:visibility="@{data.is_minimum ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.minimum)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.minimum}"
+                        android:visibility="@{data.is_minimum ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.minimum)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/subtract_stock_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/sub_stock"
+                        android:visibility="@{data.is_subtract ? View.VISIBLE:View.GONE}"
+                        />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:visibility="@{data.is_subtract ? View.VISIBLE:View.GONE}"
+                        android:layout_marginRight="8dp">
+
+                        <Spinner
+                            android:id="@+id/sub_stock"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+                    <!--<Spinner
+                        android:id="@+id/sub_stock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        />-->
+
+                    <!-- Set visibility gone -> changes in mp apis -->
+                    <TextView
+                        android:id="@+id/status_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/status_spinner"
+                        android:visibility="gone"/>
+
+                    <Spinner
+                        android:id="@+id/status_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:visibility="gone" />
+                    <!-- ____________________________________________ -->
+
+                    <TextView
+                        android:id="@+id/out_stock_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/out_stock"
+                        android:visibility="@{data.is_stock_status_id ? View.VISIBLE:View.GONE}"
+                        />
+
+                 <!--   <Spinner
+                        android:id="@+id/out_of_stock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:visibility="@{data.is_stock_status_id ? View.VISIBLE:View.GONE}"
+                        />
+-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"
+                        android:visibility="@{data.is_stock_status_id ? View.VISIBLE:View.GONE}"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginRight="8dp">
+
+                        <Spinner
+                            android:id="@+id/out_of_stock"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/require_shipping_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/require_shipping"
+                        android:visibility="@{data.is_shipping ? View.VISIBLE : View.GONE}"/>
+
+                   <!-- <Spinner
+                        android:id="@+id/req_shipping_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:visibility="@{data.is_shipping ? View.VISIBLE : View.GONE}"/>-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"
+                        android:visibility="@{data.is_shipping ? View.VISIBLE : View.GONE}"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginRight="8dp">
+
+                        <Spinner
+                            android:id="@+id/req_shipping_spinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+
+                    <!-- Set visibility gone -> changes in mp apis -->
+                    <TextView
+                        android:id="@+id/seo_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/seo_keyword"
+                        android:visibility="gone" />
+
+                    <EditText
+                        android:id="@+id/keyword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.keyword}"
+                        android:visibility="gone" />
+                    <!-- _____________________________________________ -->
+
+                    <TextView
+                        android:id="@+id/img_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/images"
+                        android:visibility="@{data.is_image ? View.VISIBLE:View.GONE}"/>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="@{data.is_image ? View.VISIBLE:View.GONE}">
+
+                        <ImageView
+                            android:id="@+id/image"
+                            android:layout_width="match_parent"
+                            android:layout_height="200dp"
+                            android:src="@drawable/placeholder"
+                            app:loadImage="@{data.thumb}" />
+
+                        <TextView
+                            android:id="@+id/tap_to_upload"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:layout_margin="@dimen/card_elevetion_4"
+                            android:background="@color/background_color_transparent"
+                            android:onClick="@{(v)->handler.onClickUploadImage()}"
+                            android:padding="@dimen/padding"
+                            android:text="@string/tap_upload_image"
+                            android:textAlignment="center"
+                            android:textColor="@color/white" />
+
+                        <ImageView
+                            android:id="@+id/delete_img"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:padding="@dimen/margin_8"
+                            app:srcCompat="@drawable/delete_svg" />
+
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/date_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/date_available"
+                        android:visibility="@{data.is_date_available ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.dateAvailable)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:id="@+id/date_available_edt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.dateAvailable}"
+                        android:visibility="@{data.is_date_available ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.dateAvailable)?View.VISIBLE:View.GONE}" -->
+
+                    <TextView
+                        android:id="@+id/dimen_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/dimension"
+                        android:visibility="@{data.is_length ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.length)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:hint="@string/length"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.length}"
+                        android:visibility="@{data.is_length ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.length)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:hint="@string/width"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.width}"
+                        android:visibility="@{data.is_length ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.width)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:hint="@string/height"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.height}"
+                        android:visibility="@{data.is_length ? View.VISIBLE:View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.height)?View.VISIBLE:View.GONE}"-->
+
+                    <TextView
+                        android:id="@+id/length_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/length_class"
+                        android:visibility="@{data.is_length_class_id ? View.VISIBLE : View.GONE}"
+                        />
+
+                  <!--  <Spinner
+                        android:id="@+id/length_class"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:visibility="@{data.is_length_class_id ? View.VISIBLE : View.GONE}" />-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"
+                        android:visibility="@{data.is_length_class_id ? View.VISIBLE : View.GONE}"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginRight="8dp">
+
+                        <Spinner
+                            android:id="@+id/length_class"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/weight_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/weight"
+                        android:visibility="@{data.is_weight ? View.VISIBLE : View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.weight)?View.VISIBLE:View.GONE}" -->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.weight}"
+                        android:visibility="@{data.is_weight ? View.VISIBLE : View.GONE}"
+                        />
+                    <!--
+                        android:visibility="@{valid.validate(data.weight)?View.VISIBLE:View.GONE}" -->
+
+                    <TextView
+                        android:id="@+id/weight_class_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/weight_class"
+                        android:visibility="@{data.is_weight_class_id ? View.VISIBLE : View.GONE}"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8"
+                        android:background="@drawable/shape_rounded_corners_white_bg_grey_border_1dp"
+                        android:visibility="@{data.is_weight_class_id ? View.VISIBLE : View.GONE}"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginRight="8dp">
+
+                        <Spinner
+                            android:id="@+id/weight_class"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+                   <!-- <Spinner
+                        android:id="@+id/weight_class"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:visibility="@{data.is_weight_class_id ? View.VISIBLE : View.GONE}"/>-->
+
+                    <TextView
+                        android:id="@+id/sort_order_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="@string/sort_order"
+                        android:visibility="@{data.is_sort_order ? View.VISIBLE : View.GONE}" />
+                    <!--
+                        android:visibility="@{valid.validate(data.sortOrder)?View.VISIBLE:View.GONE}"-->
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/border"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:padding="@dimen/padding"
+                        android:text="@={data.sortOrder}"
+                        android:visibility="@{data.is_sort_order ? View.VISIBLE : View.GONE}"/>
+                    <!--
+                        android:visibility="@{valid.validate(data.sortOrder)?View.VISIBLE:View.GONE}" -->
+
+
+                </LinearLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+            <Button
+                android:id="@+id/submit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_margin="@dimen/padding"
+                android:onClick="@{(v)->handler.onClickSubmit(data)}"
+                android:padding="@dimen/padding"
+                android:text="@string/save_continue" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+
+</layout>

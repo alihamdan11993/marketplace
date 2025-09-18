@@ -1,0 +1,33 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:id="@+id/main_linear"
+        android:padding="@dimen/margin5x">
+
+        <TextView
+            android:id="@+id/option_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding"
+            android:text="@string/required" />
+
+        <Spinner
+            android:id="@+id/required_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/card_elevetion_4" />
+
+        <EditText
+            android:id="@+id/text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin5x"
+            android:background="@drawable/border"
+            android:hint="@string/text"
+            android:padding="@dimen/padding" />
+    </LinearLayout>
+
+</layout>

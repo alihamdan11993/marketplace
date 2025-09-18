@@ -1,0 +1,52 @@
+<resources>
+
+    <string name="alert_review_list_delete_msg">هل تريد حذف المراجعات المختارة؟</string>
+    <string name="error_review_list_delete">يرجى تحديد المراجعات التي تريد حذفها</string>
+
+
+    <string name="seller_review_status_disable">الحالة: تعطيل</string>
+    <string name="seller_review_status_enable">الحالة: تمكين</string>
+    <string name="title_seller_review">مراجعة البائع</string>
+    <string name="reset">إعادة تعيين</string>
+    <string name="valid_attribute_name">يرجى تحديد سمة صالحة من قائمة الاقتراحات</string>
+
+    <string name="your_income">دخلك</string>
+    <string name="latest_order">أحدث طلب</string>
+    <string name="world_map">خريطة العالم</string>
+
+
+    <string name="seller_order_filter">مرشح طلب البائع</string>
+    <string name="marketplace_home">منزل السوق</string>
+    <string name="sorry_unable_to_create_map">آسف غير قادر على إنشاء الخريطة</string>
+    <string name="send">إرسال</string>
+    <string name="contact_seller">تواصل مع البائع</string>
+    <string name="this_field">هذا الحقل</string>
+    <string name="your_subject">موضوعك</string>
+    <string name="sub">موضوع</string>
+    <string name="ask">يطلب</string>
+    <string name="str_shortcut_two">الاختصار 2</string>
+    <string name="str_shortcut_two_desc">اختصار باستخدام الكود</string>
+    <string name="requires_shipping">يتطلب شحن</string>
+    <string name="no_review_text">لا يوجد تقييمات متاحة.</string>
+    <string name="no_policy_available">السياسات سوف تكون متاحة قريبا</string>
+    <string name="collection">مجموعة</string>
+    <string name="review">مراجعة</string>
+    <string name="write_review">أكتب مراجعة</string>
+    <string name="location_error">لم يضف البائع أي موقع.</string>
+    <string name="contect_with_us">تواصل معنا بـ:</string>
+    <string name="value">القيمة</string>
+    <string name="sales_analytics">تحليلات المبيعات</string>
+    <string name="dashboard">لوحة القيادة الخاصة بك</string>
+    <string name="view_more">عرض المزيد...</string>
+    <string name="view_more1">عرض المزيد من المنتجات</string>
+    <string name="filter_text">تصفية طلبك</string>
+    <string name="Long_time_sellers">منذ فترة طويلة البائعين</string>
+    <string name="title_activity_main">النشاط الرئيسي</string>
+    <string name="title_activity_seller_profile">الملف التعريفي للبائع</string>
+    <string name="title_activity_seller_order_history">سجل طلبات البائع</string>
+    <string name="products">منتجات</string>
+
+    <string name="check_product">عرض المزيد</string>
+    <string name="seller_reviews">Seller Reviews</string>
+
+</resources>

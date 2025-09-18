@@ -1,0 +1,451 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+        <variable
+            name="progressbar"
+            type="webkul.opencart.mobikul.model.ProgressBarModelClass" />
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.loginlistener.LoginChecker" />
+
+        <variable
+            name="build"
+            type="webkul.opencart.mobikul.BuildConfig" />
+
+        <variable
+            name="homedata"
+            type="webkul.opencart.mobikul.model.gethomepage.HomeDataModel" />
+
+        <variable
+            name="handlers"
+            type="webkul.opencart.mobikul.handlers.MainActivityHandler" />
+    </data>
+
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+
+        <RelativeLayout
+            android:id="@+id/main_layout_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/header"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="@dimen/bottome_navigation"
+                android:background="@android:color/transparent"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <include
+                            android:id="@+id/toolbar"
+                            layout="@layout/toolbar" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <FrameLayout
+                    android:id="@+id/container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                    android:id="@+id/refresh"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/appbar">
+
+                    <FrameLayout
+                        android:id="@+id/content_frame"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <androidx.core.widget.NestedScrollView
+                            android:id="@+id/scroll_view"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <LinearLayout
+                                android:id="@+id/llView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+
+
+                                <androidx.appcompat.widget.LinearLayoutCompat
+                                    android:id="@+id/mainScreenContainer"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_8"
+                                    android:layout_marginBottom="@dimen/margin_8"
+                                    />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvMainPage"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:animateLayoutChanges="false"
+                                    android:nestedScrollingEnabled="false" />
+                                <TextView
+                                    android:id="@+id/to_top_tv"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/padding_heading"
+                                    android:layout_marginBottom="@dimen/margin_8"
+                                    android:text="@string/reach_bottom"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/text_color"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone" />
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/to_top_"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginTop="@dimen/margin_8"
+                                    android:onClick="@{()->handlers.onClickScrollToTop()}"
+                                    android:text="@string/back_to_home"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone"
+                                    app:cornerRadius="50dp" />
+                            </LinearLayout>
+                        </androidx.core.widget.NestedScrollView>
+
+
+                    </FrameLayout>
+                </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+                <ProgressBar
+                    android:id="@+id/main_progress_bar"
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingTop="220dp" />
+
+
+            </LinearLayout>
+
+            <include
+                android:id="@+id/navigation"
+                layout="@layout/bottom_navigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true" />
+        </RelativeLayout>
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/navigation_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:fitsSystemWindows="false">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#efefef"
+                        android:padding="@dimen/padding_heading"
+                        android:paddingTop="@dimen/padding"
+                        android:text="@string/shop_for"
+                        android:textColor="@color/drawer_label"
+                        android:textSize="@dimen/text_size_small"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/light_gray_color1" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/nav_drawer_recycler_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:paddingTop="@dimen/margin5x"
+                        android:paddingBottom="@dimen/margin5x"
+                        app:setNavData="@{homedata.categories}" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/light_gray_color1" />
+
+                    <LinearLayout
+                        android:id="@+id/language_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="@{homedata.languages.languages.size()&lt;=1?View.GONE:View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="#efefef"
+                            android:padding="@dimen/padding_heading"
+                            android:text="@string/language"
+                            android:textColor="@color/drawer_label"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/light_gray_color1" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/nav_drawer_recycler_view_language"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@color/white"
+                            android:paddingTop="@dimen/margin5x"
+                            android:paddingBottom="@dimen/margin5x"
+                            app:setLanguage="@{homedata.languages}" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/light_gray_color1" />
+
+                    <LinearLayout
+                        android:id="@+id/currency_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="@{homedata.currencies.currencies.size()&lt;=1?View.GONE:View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="#efefef"
+                            android:padding="@dimen/padding_heading"
+                            android:text="@string/currency"
+                            android:textColor="@color/drawer_label"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/light_gray_color1" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/nav_drawer_recycler_view_currency"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@color/white"
+                            android:paddingTop="@dimen/margin5x"
+                            android:paddingBottom="@dimen/padding_heading"
+                            app:setCurrencey="@{homedata.currencies}" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginBottom="@dimen/card_elevetion_2"
+                        android:background="@color/light_gray_color1"
+                        android:visibility="@{(homedata.gdprStatus==1 &amp;&amp; homedata.gdprNotificationStatus==1)? View.VISIBLE :View.GONE}" />
+
+                    <TextView
+                        android:id="@+id/notification_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginLeft="@dimen/padding"
+                        android:background="#f1f1f1"
+                        android:drawablePadding="@dimen/padding"
+                        android:gravity="center_vertical"
+                        android:onClick="@{(v)->handlers.onClickNotificationInfo(v,homedata)}"
+                        android:paddingLeft="@dimen/padding_heading"
+                        android:paddingTop="@dimen/button_padding"
+                        android:paddingBottom="@dimen/button_padding"
+                        android:text="@string/notification_info"
+                        android:textColor="@color/drawer_label"
+                        android:textSize="@dimen/text_size_small"
+                        android:textStyle="bold"
+                        android:visibility="@{(homedata.gdprStatus==1 &amp;&amp; homedata.gdprNotificationStatus==1)? View.VISIBLE :View.GONE}" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/card_elevetion_2"
+                        android:background="@color/light_gray_color1"
+                        android:visibility="@{(homedata.gdprStatus==1 &amp;&amp; homedata.gdprNotificationStatus==1)? View.VISIBLE :View.GONE}" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/card_elevetion_2"
+                        android:background="@color/light_gray_color1"
+                        android:visibility="visible" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#efefef"
+                        android:padding="@dimen/padding_heading"
+                        android:text="@string/about"
+                        android:textColor="@color/drawer_label"
+                        android:textSize="@dimen/text_size_small"
+                        android:textStyle="bold"
+                        android:visibility="@{homedata.footerMenu.size()!=0?View.VISIBLE:View.GONE}" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/light_gray_color1"
+                        android:visibility="visible" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/about_recyclerview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:setAbout="@{homedata.footerMenu}" />
+                    <!--<View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/light_gray_color1"
+                        android:visibility="@{build.isMobikul?View.GONE:View.VISIBLE}" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:background="#f1f1f1"
+                        android:drawablePadding="@dimen/padding"
+                        android:gravity="center_vertical"
+                        android:onClick="@{(v)->handlers.onClickReqForQuote(v)}"
+                        android:paddingBottom="@dimen/padding"
+                        android:paddingLeft="@dimen/padding_heading"
+                        android:paddingTop="@dimen/padding"
+                        android:text="@string/request_for_quote"
+                        android:textColor="@color/drawer_label"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        />-->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#efefef"
+                        android:onClick="@{()->handlers.onClickContactUs()}"
+                        android:padding="@dimen/padding_heading"
+                        android:text="@string/contact_us"
+                        android:textColor="@color/drawer_label"
+                        android:textSize="@dimen/text_size_small"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/light_gray_color1"
+                        android:visibility="visible" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="@{build.isMobikul?View.GONE:View.VISIBLE}">
+
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/light_gray_color1"
+                            android:visibility="@{build.isMobikul?View.GONE:View.VISIBLE}" />
+
+                        <TextView
+                            android:id="@+id/seller_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:background="#f1f1f1"
+                            android:drawablePadding="@dimen/padding"
+                            android:gravity="center_vertical"
+                            android:onClick="@{(v)->handlers.onClickSellerProfile(v)}"
+                            android:paddingLeft="@dimen/padding_heading"
+                            android:paddingTop="@dimen/padding"
+                            android:paddingBottom="@dimen/padding"
+                            android:text="@string/title_seller_page"
+                            android:textColor="@color/drawer_label"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="@{build.isMobikul?View.GONE:View.VISIBLE}" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/light_gray_color1"
+                            android:visibility="@{build.isMobikul?View.GONE:View.VISIBLE}" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:drawablePadding="@dimen/padding"
+                            android:gravity="center_vertical"
+                            android:onClick="@{(v)->handlers.onClickBecomeSeller()}"
+                            android:paddingLeft="@dimen/padding_heading"
+                            android:paddingTop="@dimen/padding_heading"
+                            android:paddingBottom="@dimen/padding_heading"
+                            android:text="@string/become_a_seller"
+                            android:textColor="@color/drawer_label"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="@{homedata.partner==0?(homedata.partnerApproveRequired?View.GONE:View.VISIBLE):View.GONE}" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:drawablePadding="@dimen/padding"
+                            android:gravity="center_vertical"
+                            android:paddingLeft="@dimen/padding_heading"
+                            android:paddingTop="@dimen/padding_heading"
+                            android:paddingBottom="@dimen/padding_heading"
+                            android:text="@string/request_pending"
+                            android:textColor="@color/drawer_label"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="@{homedata.partner==0?(homedata.partnerApproveRequired?View.VISIBLE:View.GONE):View.GONE}" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </com.google.android.material.navigation.NavigationView>
+
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+</layout>

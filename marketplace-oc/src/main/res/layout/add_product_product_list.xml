@@ -1,0 +1,310 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="webkul.opencart.mobikul.marketplace.addProduct.helper.Type"/>
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.marketplace.addProduct.model.productlistmodel.Product" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.marketplace.addProduct.handler.ProductListHandler" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardUseCompatPadding="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margin5x">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/ll_main"
+                android:onClick="@{(v)->handler.onClickProduct(data)}"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/card_elevetion_2"
+                    android:layout_weight=".5"
+                    android:padding="@dimen/card_elevetion_4"
+                    app:background="@drawable/ripple_effect"
+                    app:loadImage="@{data.thumb}"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight=".5"
+                    android:orientation="vertical"
+                    android:padding="@dimen/margin5x">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_6"
+                        android:text="@{data.name}"
+                        android:textAlignment="viewStart"
+                        android:fontFamily="@font/roboto"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_size_medium"
+                        tools:text="ProductName" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/margin5x"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+                            android:text="@string/quantity"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/image_border_center"
+                            android:textSize="@dimen/text_size_small" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:text=":"
+                            android:layout_weight=".1"
+                            android:textColor="@color/gray"
+                             />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+                            android:text="@{data.quantity}"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Quantity" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/margin5x"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+                            android:text="@string/sold_qty"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/image_border_center"
+                            android:textSize="@dimen/text_size_small" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:text=":"
+                            android:layout_weight=".1"
+                            android:textColor="@color/gray"
+                            />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+                            android:text="@{data.soldQty}"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Sold Quantity" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/margin5x"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+                            android:text="@string/total_earning"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/image_border_center"
+                            android:textSize="@dimen/text_size_small" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:text=":"
+                            android:layout_weight=".1"
+                            android:textColor="@color/gray"
+                            />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+                            android:text="@{data.totalearn}"
+                            android:gravity="center_vertical"
+                            android:maxLines="1"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Total Earned" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/margin5x"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+
+                            android:text="@string/product_price"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/image_border_center"
+                            android:textSize="@dimen/text_size_small" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:text=":"
+                            android:layout_weight=".1"
+                            android:textColor="@color/gray"
+                            />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+
+                            android:text="@{data.price}"
+                            android:maxLines="1"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Total Earned" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/margin5x"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+                            android:text="@string/model_"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/image_border_center"
+                            android:textSize="@dimen/text_size_small" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:text=":"
+                            android:layout_weight=".1"
+                            android:textColor="@color/gray"
+                            />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+                            android:text="@{data.model}"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/gray"
+                            android:maxLines="1"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Total Earned" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/margin5x"
+                        android:paddingLeft="@dimen/margin5x"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight=".5"
+                            android:text="@string/status_spinner"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/image_border_center"
+                            android:textSize="@dimen/text_size_small" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:text=":"
+                            android:layout_weight=".1"
+                            android:textColor="@color/gray"
+                            />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight=".5"
+                            android:text="@{(data.status.equals(Type.ENABLESTR)) ? Type.ENABLE_DATA:Type.DISABLE_DATA}"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+
+                <Button
+                    android:id="@+id/edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/card_elevetion_4"
+                    android:layout_marginTop="@dimen/margin5x"
+                    android:layout_weight=".5"
+                    android:onClick="@{(v)->handler.onClickEdit(data)}"
+                    android:padding="@dimen/padding"
+                    android:text="@string/edit"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/delete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/card_elevetion_4"
+                    android:layout_marginTop="@dimen/margin5x"
+                    android:layout_weight=".5"
+                    android:onClick="@{(v)->handler.onClickDelete(data)}"
+                    android:padding="@dimen/padding"
+                    android:text="@string/delete"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</layout>

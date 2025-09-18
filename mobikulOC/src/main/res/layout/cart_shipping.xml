@@ -1,0 +1,29 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/margin5x">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight=".2"
+            android:padding="@dimen/margin5x"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/text_size_small"
+            android:textStyle="bold"
+            tools:text="Title" />
+
+        <RadioButton
+            android:id="@+id/shipping"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight=".9"
+            android:padding="@dimen/margin5x" />
+
+    </LinearLayout>
+</layout>

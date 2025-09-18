@@ -1,0 +1,119 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.handlers.BecomeSellerHandler" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.model.becomeSellerModel.BecomeSeller" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/accent_color"
+            android:padding="@dimen/padding"
+            android:text="@string/become_a_seller"
+            android:textColor="@color/white"
+            android:textSize="@dimen/heading_size_large" />
+        <TextView
+            style="@style/editTextLabelStyle"
+            android:text="@string/shop_name_lable"
+            android:layout_marginLeft="@dimen/padding_heading"
+            android:layout_marginRight="@dimen/padding_heading"
+            />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/shop_layout"
+            style="@style/textInputLayoutStyle"
+            app:hintEnabled="false"
+            android:layout_marginLeft="@dimen/padding_heading"
+            android:layout_marginRight="@dimen/padding_heading"
+            >
+            <EditText
+                android:id="@+id/shop"
+                style="@style/edittxtStyle"
+                android:text="@={data.shopName}"
+                android:hint="@string/shop_name"
+                />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!--<com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/shop_layout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/padding_heading"
+            android:layout_marginTop="@dimen/padding"
+            android:hint="@string/shop_name">
+
+            <EditText
+                android:id="@+id/shop"
+                style="@style/EditTextStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:singleLine="true"
+                android:text="@={data.shopName}"
+                android:textColorHint="#9F9F9F" />
+        </com.google.android.material.textfield.TextInputLayout>-->
+        <TextView
+            style="@style/editTextLabelStyle"
+            android:text="@string/desciption_label"
+            android:layout_marginLeft="@dimen/padding_heading"
+            android:layout_marginRight="@dimen/padding_heading"
+            />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/textInputLayoutStyle"
+            app:hintEnabled="false"
+            android:layout_marginLeft="@dimen/padding_heading"
+            android:layout_marginRight="@dimen/padding_heading"
+            >
+            <EditText
+                android:id="@+id/desc"
+                style="@style/edittxtStyle"
+                android:text="@={data.description}"
+                android:hint="@string/desciption"
+                />
+        </com.google.android.material.textfield.TextInputLayout>
+      <!--  <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/padding_heading"
+            android:layout_marginTop="@dimen/padding"
+            android:hint="@string/desciption">
+
+            <EditText
+                android:id="@+id/desc"
+                style="@style/EditTextStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding"
+                android:singleLine="true"
+                android:text="@={data.description}"
+                android:textColorHint="#9F9F9F" />
+        </com.google.android.material.textfield.TextInputLayout>-->
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginRight="@dimen/padding_heading"
+            android:layout_marginLeft="@dimen/padding_heading"
+            android:layout_marginBottom="@dimen/padding"
+            android:onClick="@{()->handler.onClickSubmit(data)}"
+            android:text="@string/submit" />
+    </LinearLayout>
+</layout>

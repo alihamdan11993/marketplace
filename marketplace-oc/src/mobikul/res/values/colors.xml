@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_color">#B71C1C</color>
+    <color name="dark_primary_color">#B71C1C</color>
+    <color name="accent_color">#B71C1C</color>
+    <color name="accent_color1">#546F7A</color>
+    <color name="green_font_color">#81C882</color>
+    <color name="left_drawer_colors">#00BBD3</color>
+    <color name="status_bar_color">#c62828</color>
+    <color name="shop_by_color">#444349</color>
+    <color name="sort_by_color">#444349</color>
+    <color name="view_switcher_color">#444349</color>
+    <color name="toolbar_title_color">#FFFFFF</color>
+    <color name="tabSelectedColor">#FFFFFF</color>
+    <color name="heading_color">#40000000</color>
+    <color name="cart_heading_color">#9B9B9B</color>
+    <color name="price_color">#D600838F</color>
+    <color name="special_price_color">#F04438</color>
+</resources>

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "653096731763",
+    "project_id": "liliuniform-native",
+    "storage_bucket": "liliuniform-native.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:653096731763:android:47dce00afc85c6dd489606",
+        "android_client_info": {
+          "package_name": "com.liliuni1990.liliuni2022"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "653096731763-3ju432qp760fpuhpoh92b5lnpfumv80r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.liliuni1990.liliuni2022",
+            "certificate_hash": "cb5d02516a7b8a49c1c5c0cd66927953128cff6a"
+          }
+        },
+        {
+          "client_id": "653096731763-9rsn8bg7ho0v3pltpjig8fqn81idv1n0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8pG9vHGP5opfxUNVCKF6b3VfsWxWW9Co"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "653096731763-9rsn8bg7ho0v3pltpjig8fqn81idv1n0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "653096731763-e00m452p0seen4v52roaqr1moo9fknf1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.test.webkul"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="?attr/colorPrimary"
+    app:collapseIcon="@drawable/toolbar_back_with_color"
+    app:layout_collapseMode="pin"
+    app:layout_scrollFlags="scroll|snap|enterAlways|snap"
+    app:navigationIcon="@drawable/toolbar_back_with_color"
+    app:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+    app:theme="@style/GalaxyZooThemeToolbarDarkOverflow"
+    app:titleTextColor="@color/toolbar_title_color">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fontFamily="@font/montserrat"
+        android:gravity="center_vertical"
+        android:maxLines="2"
+        android:textColor="@color/icon_color"
+        android:textSize="@dimen/heading_size_small"
+        android:textStyle="bold"
+        tools:text="@string/Search" />
+
+</androidx.appcompat.widget.Toolbar>
+

@@ -1,0 +1,124 @@
+{
+  "project_info": {
+    "project_number": "45253125898",
+    "firebase_url": "https://mobikul-marketplace-oc-1271.firebaseio.com",
+    "project_id": "mobikul-marketplace-oc-1271",
+    "storage_bucket": "mobikul-marketplace-oc-1271.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45253125898:android:0f3dff090ce1bd39",
+        "android_client_info": {
+          "package_name": "webkul.opencart.mobikul.marketplace"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45253125898-qjni44se8p475oqsht1bs9qn1i477bvn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "webkul.opencart.mobikul.marketplace",
+            "certificate_hash": "be9db443c0500d1703b99491a76266bc3e9767f1"
+          }
+        },
+        {
+          "client_id": "45253125898-p4u17oe09jlgrfni52s3tmnnbvha4m74.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "webkul.opencart.mobikul.marketplace",
+            "certificate_hash": "48be918e3bce5bfe428b66cf3f7bb83c26ecf2f9"
+          }
+        },
+        {
+          "client_id": "45253125898-ounkqrsj6ngirbl8cgt6uhp8hootpl80.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "webkul.opencart.mobikul.marketplace",
+            "certificate_hash": "877045dc5a893180fdc5ee100fc1ed5ce1dd10f7"
+          }
+        },
+        {
+          "client_id": "45253125898-fkes3n9u03r2mcvem5qlmh56t4gesc3r.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "45253125898-ji130ec7iijss7im96bo6rfdka6ombce.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPoSbNtFPhK4VDdsxsMXCxgsMeDZt73VE"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 2,
+          "analytics_property": {
+            "tracking_id": "UA-75363184-2"
+          }
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45253125898:android:f80115dbb25476e6",
+        "android_client_info": {
+          "package_name": "com.webkul.cs_cart_mobikul_multivender"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45253125898-1s944qae07mvjupivq27bj3te850se5f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.webkul.cs_cart_mobikul_multivender",
+            "certificate_hash": "0f292a0bce7852c7c6b6791f6ba625bbd6d641ee"
+          }
+        },
+        {
+          "client_id": "45253125898-l5e29bu3t6u97q4dvgk21faq07t5aqqr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.webkul.cs_cart_mobikul_multivender",
+            "certificate_hash": "d7222d8cbc62191f882ea8a517374a724b86c09f"
+          }
+        },
+        {
+          "client_id": "45253125898-fkes3n9u03r2mcvem5qlmh56t4gesc3r.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "45253125898-ji130ec7iijss7im96bo6rfdka6ombce.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPoSbNtFPhK4VDdsxsMXCxgsMeDZt73VE"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

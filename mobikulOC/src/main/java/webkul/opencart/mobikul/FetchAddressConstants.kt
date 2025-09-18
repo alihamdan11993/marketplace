@@ -1,0 +1,10 @@
+package webkul.opencart.mobikul
+
+object FetchAddressConstants {
+    val SUCCESS_RESULT = 0
+    val FAILURE_RESULT = 1
+    val PACKAGE_NAME = "webkul.opencart.mobikul"
+    val RECEIVER = "$PACKAGE_NAME.RECEIVER"
+    val RESULT_DATA_KEY = "$PACKAGE_NAME.RESULT_DATA_KEY"
+    val LOCATION_DATA_EXTRA = "$PACKAGE_NAME.LOCATION_DATA_EXTRA"
+}

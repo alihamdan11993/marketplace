@@ -1,0 +1,210 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.handlers.ConfirmOrderhandler" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:clickable="false"
+        tools:context="webkul.opencart.mobikul.fragment.ConfirmOrder">
+
+        <ScrollView
+            android:id="@+id/scroll_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/margin_50">
+
+            <!-- TODO: Update blank fragment layout -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/padding">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/margin_bottom_billing">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/padding">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/margin_bottom_checkout"
+                            android:text="@string/review_your_order"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/card_elevetion_4"
+                            android:text="@string/billing_address"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/billing_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/padding_6" />
+
+                        <TextView
+                            android:id="@+id/tvShippingAddrLabel"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding"
+                            android:layout_marginBottom="@dimen/card_elevetion_4"
+                            android:text="@string/shipping_address"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/shipping_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/padding_6" />
+
+                        <TextView
+                            android:id="@+id/tvHeaderBrankDetails"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding"
+                            android:layout_marginBottom="@dimen/card_elevetion_4"
+                            android:text="@string/bank_tranfer_instructions"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            />
+                        <TextView
+                            android:id="@+id/tvBankDetails"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/padding_6"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="gone"
+                            />
+                        <TextView
+                            android:id="@+id/tvBankDetailsComment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/padding_6"
+                            android:layout_marginTop="@dimen/margin5x"
+                            android:text="@string/your_order_not_ship_until_we_receive_payment"
+                            android:visibility="gone"
+                            />
+                        <TextView
+                            android:id="@+id/tvHeaderShippingMethod"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding"
+                            android:layout_marginBottom="@dimen/card_elevetion_4"
+                            android:text="@string/shippingMethod_title"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            />
+                        <TextView
+                            android:id="@+id/tvShippingMethod"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/padding_6"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="gone"
+                            />
+
+                        <TextView
+                            android:id="@+id/tvHeaderPaymentMethod"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding"
+                            android:layout_marginBottom="@dimen/card_elevetion_4"
+                            android:text="@string/paymentMethod_title"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            />
+                        <TextView
+                            android:id="@+id/tvPaymentMethod"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/padding_6"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="gone"
+                            />
+
+
+                        <CheckBox
+                            android:id="@+id/ship_to_this_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/shipping_to_this_address"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <androidx.core.widget.NestedScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/confirmOrderRecyclerview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:padding="@dimen/margin5x" />
+
+                    </androidx.core.widget.NestedScrollView>
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/product_total_ll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/padding_6"
+                    android:orientation="vertical"
+                    android:padding="@dimen/padding"></LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/checkout_continue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="@dimen/card_elevetion_4"
+            android:onClick="@{(v) -> handler.onClickedContinue(v)}"
+            android:padding="@dimen/button_padding"
+            android:text="@string/continue1" />
+    </RelativeLayout>
+
+</layout>

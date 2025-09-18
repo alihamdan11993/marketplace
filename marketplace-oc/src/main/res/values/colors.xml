@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="order_color">#FFE0B1</color>
+    <color name="customer_color">#F57C1F</color>
+    <color name="primary_color"></color>
+    <color name="dark_primary_color">#0097A7</color>
+    <color name="accent_color">#00BBD3</color>
+    <color name="primary_color_light">#4fb3bf</color>
+    <color name="price_color">#D600838F</color>
+    <color name="md_green_700">#388E3C</color>
+</resources>

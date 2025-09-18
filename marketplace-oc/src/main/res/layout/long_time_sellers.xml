@@ -1,0 +1,110 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="webkul.opencart.mobikul.utils.ImageLoader" />
+
+        <variable
+            name="data"
+            type="webkul.opencart.mobikul.marketplace.adapterModel.SellDataAdapterModel" />
+
+        <variable
+            name="handler"
+            type="webkul.opencart.mobikul.marketplace.handlers.SellDataHandler" />
+    </data>
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/card_elevetion_4"
+        android:layout_marginTop="@dimen/card_elevetion_4"
+        android:onClick="@{(v)->handler.onClickSellData(v,data)}"
+        app:cardCornerRadius="0dp">
+
+        <RelativeLayout
+            android:id="@+id/parent_latest_seller"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF">
+
+            <LinearLayout
+                android:id="@+id/line_seperater"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_centerInParent="true"
+                android:background="@color/border_color"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/sellerImageLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:layout_marginRight="10dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <de.hdodenhof.circleimageview.CircleImageView xmlns:app="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/sellerImage"
+                    android:layout_width="78dp"
+                    android:layout_height="78dp"
+                    android:contentDescription="@string/image"
+                    android:gravity="start"
+                    app:border_color="@color/light_gray_color"
+                    app:border_width="2dp"
+                    app:loadProfile="@{data.imageUrl}" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sellerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:layout_toEndOf="@id/sellerImageLayout"
+                android:ellipsize="end"
+                android:gravity="start"
+                android:padding="5dp"
+                android:singleLine="true"
+                android:text="@{data.sellerName}"
+                android:textColor="?attr/colorAccent"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_margin="5dp"
+                android:layout_toEndOf="@id/sellerImageLayout"
+                android:orientation="vertical"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/sellerLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginTop="5dp"
+                    android:padding="3dp"
+                    android:text="@{data.sellerLocation}"
+                    android:textColor="@color/black_overlay"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/sellerTotalProducts"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="2dp"
+                    android:singleLine="true"
+                    android:text="@{data.sellerTotalProducts}"
+                    android:textAlignment="viewEnd" />
+            </LinearLayout>
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

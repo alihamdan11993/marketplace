@@ -1,0 +1,59 @@
+------------------------------------------------- Mobikul Android Installation & Configuration Guide-------------------------------------------------------------------
+
+/*
+ *
+ * Webkul Software.
+ *
+ * @category  Configuration Guide
+ * @package   Mobikul Android
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+
+Scope : This document aims to provide assistance to new developers so that they can configure the application from the Raw Source Code.
+
+Basic Requirements : 
+    *) Android Studio 4.1.3
+    *) Raw Source Code ( extracted from  Zip files)
+    *) Internet Connection( so that android studio can download the needed packages)
+    *) A Valid Google Account( For Enabling Firebase Related functionalities like Push notifications )
+    *) A Valid backend url of the framework(like Magento, OpenCart) with Mobikul module installed and working
+    *) Image files as per the prerequisite file of the framework(Some of the information varies from framework to framework)
+
+Procedure to Follow : 
+    ------------------------------------------------- Android Studio Environment Set Up and Tests-------------------------------------------------------------------
+
+    Firstly, you need to check if the Android Studio is properly installed and is in working state on your system.
+    For checking you can create a sample new (Hello World) project and try running it on your device/emulator.
+    If you find some problems here,then try searching on developer.android.com or stackoverflow.
+
+    ------------------------------------------------- Configuration Steps -------------------------------------------------------------------
+    1) Import the extracted source code into your project.
+        For this, you will need to click on File --> Import Project --> Select the path to your Extracted Code.
+    2) After this, if this is the first time you have imported the project, then you might need see some pop up dialogs  in the android studio for missing packages, 
+       Simply try to download all of them without changing any dependency version in the project files itself.
+
+       If you face any issue in this, immediately contact us.
+
+    3) When you can see the build successful message, then  your project is ready.
+    4) Now make the adjustments in the build.gradle file(s), for client specific Configurations(application id, application name)
+    5) Set up the server url and other credentials as per the information  in the "ApplicationConstants" file.
+    6) Replace the "google-services.json" file by downloading it from the firebase console.
+        For this, you will first need to register a project on Firebase.
+            Steps to Follow :  
+            a) Open https://console.firebase.google.com/ (Cross check that you are logged in with correct Googel Account first).
+            b) After you have successfully logged in, then click on tha Add project button there,fill in the details as asked in the popup.
+            c) Now you need to choose the "Add Firebase to your Android app" option, A new page will appear to your screen. For package fill in the application id set in your build.gradle        file.Other fileds are optional and should be left blank.
+            d) Just click on Register App, and follow the rest of the instruction for the set up. In between the process only you will seean option to download the "google-services.json"         file.Download this and replace it with the cureent one in your Android Studio Project.
+            
+            NOTE: Please complete the set up and don't just leave after you are able to download the file.
+    7) Replace the image resource like launcher icon, notification icon, splash scren image place holder and other images as per the use case.
+
+    ------------------------------------------------- Configuration Completed -------------------------------------------------------------------
+
+------------------------------------------------- END OF DOCUMENT -------------------------------------------------------------------
+
+
+
